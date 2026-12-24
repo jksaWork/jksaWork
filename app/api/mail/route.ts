@@ -12,8 +12,8 @@ export const POST = async (req: NextRequest, res: NextApiResponse) => {
 
   try {
     await sendMail({
-      to: "jksa.work.1@gmail.com",
-      subject: "Personal Repsonse",
+      to: "altigani.dev@gmail.com",
+      subject: "New portfolio contact message",
       html: render(WelcomeTemplate(message)),
     });
     return new Response("Email sent successfully", { status: 200 });
