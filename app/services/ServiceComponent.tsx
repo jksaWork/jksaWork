@@ -1,38 +1,32 @@
 "use client";
-import React from "react";
-import { ServiceSlider } from "@/components";
 import { motion } from "framer-motion";
-import { fadeIn } from "@/constant/variants";
-import { ServiceIntor } from "@/constant";
-// import { pacifico } from "../layout";
-import { pacifico } from "@/lib/fonts";
+import { SectionTitle } from "@/components";
+import { ServiceIntor, serviceData } from "@/constant";
 
 function ServiceComponent() {
   return (
-    <div className="container mx-auto pt-10 h-full w-full flex items-center justify-center">
-      <div className="flex flex-col md:flex-row gap-x-8 w-full">
-        <motion.div
-          variants={fadeIn("down", 0)}
-          animate="show"
-          exit="hidden"
-          initial="hidden"
-          className="md:w-[30vw] flex flex-col mb-5 md:mb-0 text-center md:text-left md:justify-start"
-        >
-          <h2 className={pacifico.className + " text-4xl capitalize md:mt-3"}>
-            my <span className="text-accent"> services .</span>{" "}
-          </h2>
-          <p className="max-w-md mx-auto mt-3">{ServiceIntor}</p>
-        </motion.div>
-        <motion.div
-          variants={fadeIn("up", 0)}
-          animate="show"
-          exit="hidden"
-          initial="hidden"
-        >
-          <ServiceSlider />
-        </motion.div>
+    <>
+      <SectionTitle intro={ServiceIntor}>
+        What I <span className="text-accent">do</span>
+      </SectionTitle>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {serviceData.map((service, index) => (
+          <motion.article
+            key={service.title}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 + index * 0.08 }}
+            className="card card-hover group p-6"
+          >
+            <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-accent/[0.15] text-2xl text-accent transition-transform duration-300 group-hover:scale-110">
+              {service.icon}
+            </div>
+            <h2 className="mb-2 text-xl font-semibold">{service.title}</h2>
+            <p>{service.description}</p>
+          </motion.article>
+        ))}
       </div>
-    </div>
+    </>
   );
 }
 

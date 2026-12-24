@@ -1,30 +1,12 @@
-"use client";
-//  data
-
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import Transition from "@/components/Transition";
-import { Avatar, Circles } from "@/components";
-import { aboutData } from "@/constant";
-import { aboutDataType } from "@/comon.types";
-import { useState } from "react";
+import { PageShell } from "@/components";
 import ContactFormComponent from "./ContactFormComponent";
-import { fadeIn } from "@/constant/variants";
-const About = () => {
-  const [index, setIndex] = useState<number>(1);
+
+const Contact = () => {
   return (
-    <div className="bg-primary/60  h-screen">
-      <AnimatePresence mode="wait">
-        {/*  */}
-        <motion.div key="About Page">
-          <Transition />
-        </motion.div>
-        <ContactFormComponent />
-        <Circles />
-      </AnimatePresence>
-    </div>
+    <PageShell pageKey="contact-page">
+      <ContactFormComponent />
+    </PageShell>
   );
 };
 
-export default About;
+export default Contact;

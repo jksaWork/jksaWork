@@ -18,7 +18,7 @@ export const POST = async (req: NextRequest, res: NextApiResponse) => {
     });
     return new Response("Email sent successfully", { status: 200 });
   } catch (error) {
-    //   @ts-ignore
-    console.log(error.message);
+    console.error("Contact mail failed:", error instanceof Error ? error.message : error);
+    return new Response("Email could not be sent", { status: 500 });
   }
 };

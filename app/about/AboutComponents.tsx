@@ -1,171 +1,145 @@
 "use client";
-import React, { ReactNode, useState } from "react";
-import { SkillIntorDesc, aboutData } from "@/constant";
-import { aboutDataType } from "@/comon.types";
-import { IconType } from "react-icons";
-import CountUp from "react-countup";
+import { useState } from "react";
 import { motion } from "framer-motion";
+import CountUp from "react-countup";
+import { HiAcademicCap, HiBadgeCheck, HiTranslate } from "react-icons/hi";
 import { fadeIn } from "@/constant/variants";
-import { pacifico } from "@/lib/fonts";
+import { SectionTitle } from "@/components";
+import {
+  SkillIntorDesc,
+  credentials,
+  skillGroups,
+  spokenLanguages,
+  stats,
+} from "@/constant";
+
+const tabs = ["skills", "credentials"] as const;
+type Tab = (typeof tabs)[number];
 
 function AboutComponents() {
-  const [index, setIndex] = useState<number>(0);
-  return (
-    <div className="container mx-auto h-full px-5 flex items-center justify-center">
-      <div className=" md:grid md:grid-cols-2 w-full  items-center gap-y-8  justify-center md:justify-start md:flex-row ">
-        <div className="md:flex-1">
-          <motion.h3
-            variants={fadeIn("down", 0.2)}
-            animate="show"
-            exit="hidden"
-            initial="hidden"
-            className={
-              pacifico.className +
-              " md:text-3xl text-2xl text-center md:text-start capitalize "
-            }
-          >
-            An <span className="text-accent">experienced</span> programmer makes
-            <br className="hidden md:block" />
-            the job <span className="text-accent">easy</span>
-          </motion.h3>
-          <motion.p
-            variants={fadeIn("down", 0.2)}
-            animate="show"
-            exit="hidden"
-            initial="hidden"
-            className="max-w-[400px]
-          line-clamp-3 md:line-clamp-none
-          mx-auto md:mx-0 mb-2 mt-5"
-          >
-            {SkillIntorDesc}
-          </motion.p>
-          <div className="">
-            <motion.div
-              variants={fadeIn("down", 0.6)}
-              animate="show"
-              exit="hidden"
-              initial="hidden"
-              className="hidden md:flex gap-5 w-[300px] mx-auto md:mx-0"
-            >
-              <div
-                className="realtive flex-1 
-               after:w-[1px] after:h-full
-               after:bg-white/10 after:absolute 
-               after:top-0 after:left-0
-               "
-              >
-                <div className="text-2xl md:text-4xl text-accent font-extrabold mb-1">
-                  <CountUp end={3} delay={2} /> +
-                </div>
-                <div
-                  className="text-sm leading-[1.4]
-               tracking-[1px]
-               max-w-[100px]"
-                >
-                  Years Of Exprence
-                </div>
-              </div>
-              <div
-                className="realtive flex-1 
-               after:w-[1px] after:h-full
-               after:bg-white/10 after:absolute 
-               after:top-0 after:left-0
-               "
-              >
-                <div className="text-2xl md:text-4xl text-accent font-extrabold mb-1">
-                  <CountUp end={3} delay={2} /> +
-                </div>
-                <div
-                  className="text-sm leading-[1.4]
-               tracking-[1px]
-               max-w-[100px]"
-                >
-                  clients
-                </div>
-              </div>
+  const [tab, setTab] = useState<Tab>("skills");
 
-              <div
-                className="realtive flex-1 
-               after:w-[1px] after:h-full
-               after:bg-white/10 after:absolute 
-               after:top-0 after:left-0
-               "
-              >
-                <div className="text-2xl md:text-4xl text-accent font-extrabold mb-1">
-                  <CountUp end={19} delay={2} /> +
-                </div>
-                <div
-                  className="text-sm leading-[1.4]
-               tracking-[1px]
-               max-w-[100px]"
-                >
-                  Projects
-                </div>
-              </div>
-            </motion.div>
-          </div>
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+      {/* Left: intro and numbers */}
+      <div className="lg:sticky lg:top-32 lg:self-start">
+        <SectionTitle intro={SkillIntorDesc}>
+          My <span className="text-accent">skills</span> &amp; toolkit
+        </SectionTitle>
+        <motion.div
+          variants={fadeIn("down", 0.4)}
+          initial="hidden"
+          animate="show"
+          exit="hidden"
+          className="mx-auto grid max-w-md grid-cols-3 gap-4 lg:mx-0"
+        >
+          {stats.map((stat) => (
+            <div key={stat.label} className="card p-4 text-center lg:text-left">
+              <p className="text-3xl font-extrabold text-accent">
+                <CountUp end={stat.value} delay={1} />
+                {stat.suffix}
+              </p>
+              <p className="mt-1 text-xs uppercase leading-snug tracking-[1px] text-white/70">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Right: tabs */}
+      <div>
+        <div role="tablist" aria-label="Skills and credentials" className="mb-6 flex justify-center gap-8 lg:justify-start">
+          {tabs.map((name) => (
+            <button
+              key={name}
+              role="tab"
+              type="button"
+              aria-selected={tab === name}
+              onClick={() => setTab(name)}
+              className={`relative pb-2 text-lg capitalize transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:transition-all after:duration-500 ${
+                tab === name
+                  ? "text-accent after:w-full after:bg-accent"
+                  : "text-white/80 hover:text-white after:w-8 after:bg-white/60"
+              }`}
+            >
+              {name}
+            </button>
+          ))}
         </div>
-        <div className="w-max">
-          <motion.div
-            variants={fadeIn("up", 0)}
-            animate="show"
-            exit="hidden"
-            initial="hidden"
-            className="mx-auto md:mx-0 flex  mb-4 gap-x-4 md:gap-x-8 "
-          >
-            {aboutData.map((el: aboutDataType, itemIndex) => (
-              <div
-                key={itemIndex + Math.random().toString()}
-                onClick={() => console.log(setIndex(itemIndex))}
-                className={`
-                ${
-                  index == itemIndex
-                    ? "text-accent after:w-[100%]   after:bg-accent"
-                    : ""
-                }
-                after:transition-all after:duration-[2000ms] ease-linear
-                relative xl:text-xl 
-                after:absolute
-                after:-bottom-1
-                after:left-0
-                
-                capitalize cursor-pointer after:w-8 after:h-[2px] after:bg-white 
-                `}
-              >
-                {el.title}
-              </div>
-            ))}
-          </motion.div>
-          <motion.div
-            variants={fadeIn("up", 0)}
-            animate="show"
-            exit="hidden"
-            initial="hidden"
-            className="py-2 xl:py-6 flex flex-col  items-center md:items-start gap-y-2 md:gap-y-4"
-          >
-            {aboutData[index].info.map((item, itemIndex) => {
+
+        {tab === "skills" && (
+          <div role="tabpanel" className="grid gap-4 md:grid-cols-2">
+            {skillGroups.map((group, index) => {
+              const GroupIcon = group.icon;
               return (
-                <div key={itemIndex} className="w-full">
-                  <div className="font-light mb-2">{item.title}</div>
-                  <div className="hidden md:flex">-</div>
-                  <div>{item.stage}</div>
-                  <div className="flex gap-x-4">
-                    {item.icons?.map((el: ReactNode, index: number) => {
+                <motion.section
+                  key={group.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.06 }}
+                  className="card card-hover p-5"
+                >
+                  <h2 className="mb-4 flex items-center gap-3 text-lg font-semibold">
+                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent/[0.15] text-accent">
+                      <GroupIcon aria-hidden="true" />
+                    </span>
+                    {group.title}
+                  </h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((skill) => {
+                      const Icon = skill.icon;
                       return (
-                        <div
-                          key={Math.random().toString()}
-                          className="text-3xl"
-                        >
-                          {el}
-                        </div>
+                        <li key={skill.name} className="chip">
+                          {Icon && <Icon aria-hidden="true" className="text-accent" />}
+                          {skill.name}
+                        </li>
                       );
                     })}
-                  </div>
-                </div>
+                  </ul>
+                </motion.section>
               );
             })}
-          </motion.div>
-        </div>
+          </div>
+        )}
+
+        {tab === "credentials" && (
+          <div role="tabpanel" className="grid gap-4">
+            {credentials.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 + index * 0.08 }}
+                className="card flex items-start gap-4 p-5"
+              >
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-lg bg-accent/[0.15] text-xl text-accent">
+                  {index === 0 ? <HiAcademicCap aria-hidden="true" /> : <HiBadgeCheck aria-hidden="true" />}
+                </span>
+                <div>
+                  <h2 className="font-semibold">{item.title}</h2>
+                  <p className="text-sm">
+                    {item.issuer}
+                    {item.period ? ` · ${item.period}` : ""}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+            <div className="card flex items-start gap-4 p-5">
+              <span className="grid h-10 w-10 flex-none place-items-center rounded-lg bg-accent/[0.15] text-xl text-accent">
+                <HiTranslate aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="font-semibold">Languages</h2>
+                {spokenLanguages.map((lang) => (
+                  <p key={lang.name} className="text-sm">
+                    {lang.name}: {lang.level}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

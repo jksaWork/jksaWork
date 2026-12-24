@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} page  relative font-sora  bg-cover bg-site text-white bg-no-reapte`}
+        className={`${inter.className} page relative font-sora bg-cover bg-fixed bg-site text-white bg-no-repeat`}
       >
         <ToastContainer
           position="top-right"

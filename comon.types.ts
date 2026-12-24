@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import { IconType } from "react-icons/lib";
 
 export type NavLink = {
@@ -6,28 +7,57 @@ export type NavLink = {
   icon: IconType;
 };
 
-export type aboutDataType = {
-  title: string;
-  info: any[];
-  icons?: any[] | { title?: string; stage?: string }[];
-};
-export type WorkImage = {
-  title: string;
-  path: string;
-  url: string;
-};
-export type SlideType = {
-  images: WorkImage[];
-};
-export type workSlidesTypes = {
-  slides: SlideType[];
+export type Stat = {
+  value: number;
+  suffix: string;
+  label: string;
 };
 
-export type ClientsSayType = {
-  person: string;
-  image: string;
-  postion: string;
-  content: string;
+export type Skill = {
+  name: string;
+  icon?: IconType;
+};
+
+export type SkillGroup = {
+  title: string;
+  icon: IconType;
+  items: Skill[];
+};
+
+export type Credential = {
+  title: string;
+  issuer: string;
+  period?: string;
+};
+
+export type Job = {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  current?: boolean;
+  points: string[];
+};
+
+export type Service = {
+  icon: ReactNode;
+  title: string;
+  description: string;
+};
+
+export type CoreProject = {
+  title: string;
+  sector: string;
+  description: string;
+  points: string[];
+  tech: string[];
+};
+
+export type OtherProject = {
+  title: string;
+  description: string;
+  tech: string[];
+  url?: string;
 };
 
 export type initialFormType = {
